@@ -93,12 +93,6 @@ export function buildCommand(entry, settings, manifestIndex) {
 
     keyLines(entry).forEach((kv) => parts.push("--key " + kv));
 
-    // Disney/ESPN SSAI: ad segments are stitched into the content playlist and are
-    // served from /int/ps01/. Drop them so the download doesn't stop at the first ad.
-    if (mans.some(m => /\/int\/ps01\//.test(m.url || "")) &&
-        !/--ad-keyword/.test(settings.additional_args || ""))
-        parts.push("--ad-keyword " + q("/int/ps01/"));
-
     if (settings.use_shaka)
         parts.push("--use-shaka-packager");
 
