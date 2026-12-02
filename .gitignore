@@ -1,0 +1,8 @@
+.env
+.amo-upload-uuid
+
+.idea/
+node_modules/
+
+artifacts/
+2026-12-02 07-11-00.mp4
