@@ -21,9 +21,9 @@ export function manifests(entry) {
 }
 
 export function keyLines(entry) {
-    return ((entry && entry.keys) || []).map((k) =>
-        typeof k === "string" ? k : k.kid + ":" + k.k
-    );
+    return [...new Set(((entry && entry.keys) || []).map((k) =>
+        (typeof k === "string" ? k : k.kid + ":" + k.k).toLowerCase()
+    ))];
 }
 
 function shellQuote(value, single) {
