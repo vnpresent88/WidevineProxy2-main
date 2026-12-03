@@ -76,7 +76,11 @@ export function buildCommand(entry, settings, manifestIndex) {
     const q = (s) => shellQuote(s, single);
     const mans = manifests(entry);
     const manifest = mans[manifestIndex || 0] || mans[0] || {};
-    const url = manifest.url || "";
+    // Disney/ESPN HLS: route through the local tools/hls-proxy.js (strips ad-break
+    // markers so the download doesn't stop at the first ad). Run: node tools/hls-proxy.js
+    let url = manifest.url || "";
+    if (/^https:\/\/[^\/]*\.media\.dssott\.com\//.test(url))
+        url = url.replace(/^https:\/\//, "http://127.0.0.1:8787/");
 
     const parts = [exe];
     if (url)
